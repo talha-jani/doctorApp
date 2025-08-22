@@ -1,0 +1,150 @@
+import React from 'react';
+import { Formik, Form, Field, ErrorMessage } from 'formik';
+import * as Yup from 'yup';
+
+// Schema using Yup
+const PatientSchema = Yup.object().shape({
+  name: Yup.string().required('Required'),
+  contact: Yup.string().matches(/^\d{10}$/, 'Must be 10 digits').required('Required'),
+  dob: Yup.date().required('Required'),
+  lastVisit: Yup.date().required('Required'),
+  nextVisit: Yup.date().required('Required'),
+  password: Yup.string().min(6).required('Required'),
+  toggle: Yup.boolean()
+});
+
+const PatientForm = () => {
+  return (
+    <Formik
+      initialValues={{
+        name: '',
+        contact: '',
+        dob: '',
+        lastVisit: '',
+        nextVisit: '',
+        password: '',
+        toggle: true
+      }}
+      validationSchema={PatientSchema}
+      onSubmit={(values) => {
+        alert(JSON.stringify(values, null, 2));
+      }}
+    >
+      {({ values, setFieldValue, resetForm }) => (
+        <Form className="min-h-screen bg-blue-50 p-6 flex flex-col md:flex-row gap-4">
+
+          {/* Patient Form Section */}
+          <div className="bg-blue-100 rounded-md p-4 w-full md:w-2/3">
+            <div className="bg-blue-500 text-white text-sm px-2 py-1 w-max mb-4 rounded">Patient Form</div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+              {/* Row 1 */}
+              <div className="flex flex-col">
+                <Field
+                  name="name"
+                  type="text"
+                  placeholder="Enter Name"
+                  className="p-2 border rounded"
+                />
+                <label className="text-sm mt-1">Patient Name</label>
+                <ErrorMessage name="name" className="text-red-500 text-sm" component="div" />
+              </div>
+
+              <div className="flex flex-col">
+                <Field
+                  name="contact"
+                  type="text"
+                  placeholder="Enter Contact"
+                  className="p-2 border rounded"
+                />
+                <label className="text-sm mt-1">Contact No.</label>
+                <ErrorMessage name="contact" className="text-red-500 text-sm" component="div" />
+              </div>
+
+              {/* Row 2 */}
+              <div className="flex flex-col">
+                <Field
+                  name="dob"
+                  type="date"
+                  className="p-2 border rounded"
+                />
+                <label className="text-sm mt-1">Date of Birth</label>
+                <ErrorMessage name="dob" className="text-red-500 text-sm" component="div" />
+              </div>
+
+              <div className="flex flex-col">
+                <Field
+                  name="lastVisit"
+                  type="date"
+                  className="p-2 border rounded"
+                />
+                <label className="text-sm mt-1">Last Visit</label>
+                <ErrorMessage name="lastVisit" className="text-red-500 text-sm" component="div" />
+              </div>
+
+              {/* Row 3 */}
+              <div className="flex flex-col">
+                <Field
+                  name="nextVisit"
+                  type="date"
+                  className="p-2 border rounded"
+                />
+                <label className="text-sm mt-1">Next Visit</label>
+                <ErrorMessage name="nextVisit" className="text-red-500 text-sm" component="div" />
+              </div>
+
+              <div className="flex flex-col">
+                <Field
+                  name="password"
+                  type="password"
+                  placeholder="Password"
+                  className="p-2 border rounded"
+                />
+                <label className="text-sm mt-1">Password</label>
+                <ErrorMessage name="password" className="text-red-500 text-sm" component="div" />
+              </div>
+            </div>
+
+            {/* Button Row */}
+            <div className="flex items-center gap-4 mt-6">
+              <button
+                type="button"
+                onClick={() => resetForm()}
+                className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600"
+              >
+                Delete
+              </button>
+
+              <label className="flex items-center gap-2 text-sm">
+                <input
+                  type="checkbox"
+                  checked={values.toggle}
+                  onChange={(e) => setFieldValue('toggle', e.target.checked)}
+                  className="toggle-checkbox"
+                />
+                <span className={`w-10 h-5 flex items-center bg-gray-300 rounded-full p-1 ${values.toggle ? 'bg-green-400' : 'bg-gray-300'}`}>
+                  <div
+                    className={`bg-white w-4 h-4 rounded-full shadow-md transform duration-300 ease-in-out ${
+                      values.toggle ? 'translate-x-5' : ''
+                    }`}
+                  />
+                </span>
+              </label>
+            </div>
+          </div>
+
+          {/* Recommendation Section (optional) */}
+          <div className="bg-blue-100 rounded-md p-4 w-full md:w-1/3">
+            <div className="bg-blue-500 text-white text-sm px-2 py-1 w-max mb-4 rounded">Recommendation</div>
+            <div className="text-sm text-gray-600">Add New</div>
+            <input type="text" className="w-full border mt-1 p-2 rounded" placeholder="e.g. Blood Test" />
+            {/* Add list items and delete buttons here as needed */}
+          </div>
+        </Form>
+      )}
+    </Formik>
+  );
+};
+
+export default PatientForm;
